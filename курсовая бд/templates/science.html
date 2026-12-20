@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Наука — Историко-культурная экспертиза ЧелГУ{% endblock %}
+{% block body_class %}inner-page science-page{% endblock %}
+{% block content %}
+<section class="inner-hero"><h1>Научная деятельность</h1><p>Археология, музейное дело и сохранение историко-культурного наследия</p></section>
+<div class="inner-content">
+<section class="science-intro"><h2>Направления работы</h2><p>Мы проводим археологические разведки и раскопки, готовим историко-культурные экспертизы, изучаем находки и популяризируем научные результаты.</p></section>
+<section><h2>Наши работы</h2><div class="science-grid">{% for project in projects %}<article class="science-card">{% if project.photo %}<img src="{{ project.photo.url }}" alt="{{ project.title }}">{% endif %}<h3>{{ project.title }}</h3>{% if project.description %}<p>{{ project.description|linebreaksbr }}</p>{% endif %}</article>{% empty %}<p class="empty-state">Работы пока не добавлены.</p>{% endfor %}</div></section>
+<section><h2>Экспонаты музея</h2><div class="science-grid">{% for exhibit in exhibits %}<article class="science-card">{% if exhibit.image %}<img src="{{ exhibit.image.url }}" alt="{{ exhibit.name }}">{% endif %}<h3>{{ exhibit.name }}</h3>{% if exhibit.description %}<p>{{ exhibit.description|linebreaksbr }}</p>{% endif %}</article>{% empty %}<p class="empty-state">Экспонаты пока не добавлены.</p>{% endfor %}</div></section>
+</div>
+{% endblock %}

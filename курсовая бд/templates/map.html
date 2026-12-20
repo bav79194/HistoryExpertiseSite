@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="map-page">
+
+    <div class="map-header">
+
+        <h1>
+            Выберите область проведения работ
+        </h1>
+
+        <p>
+            Выберите интересующий участок для расчёта стоимости работ
+        </p>
+
+    </div>
+
+    <div id="map"></div><p class="map-action"><a class="header-btn" href="/applications/create/">Рассчитать стоимость и подать заявку</a></p>
+
+</section>
+
+<script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
+
+<script>
+
+if (typeof ymaps !== 'undefined') ymaps.ready(init);
+else document.getElementById('map').textContent = 'Карта временно недоступна. Выберите зону в форме расчёта ниже.';
+
+async function init(){
+
+    const response = await fetch('/api/areas/');
+
+    const data = await response.json();
+    const areas = data.results || data;
+
+    const map = new ymaps.Map("map", {
+
+        center: [55.1603, 61.4000],
+        zoom: 10
+
+    });
+
+    areas.forEach(area => {
+        if (area.geo_lat === null || area.geo_lng === null) return;
+        const safeName = document.createElement('span'); safeName.textContent = area.name;
+
+        const placemark = new ymaps.Placemark(
+
+            [area.geo_lat, area.geo_lng],
+
+            {
+
+                balloonContent: `
+
+                    <div>
+
+                        <h3>${safeName.innerHTML}</h3>
+
+                        <p>
+                            Стоимость:
+                            ${area.min_cost} — ${area.max_cost} ₽/м²
+                        </p>
+
+                        <a href="/applications/create/?area=${encodeURIComponent(area.id)}">
+                            Подать заявку
+                        </a>
+
+                    </div>
+
+                `
+
+            }
+
+        );
+
+        map.geoObjects.add(placemark);
+
+    });
+
+}
+
+</script>
+
+{% endblock %}

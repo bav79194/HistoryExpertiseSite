@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Историко-культурная экспертиза ЧелГУ{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}?v=5">
+<script src="{% static 'js/app.js' %}?v=3"></script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="header"><div class="header-inner">
+<a class="logo" href="/" aria-label="Главная"><img src="{% static 'images/figma/2c51a.png' %}" alt="Эмблема центра"></a>
+<nav aria-label="Основная навигация"><a href="{% url 'about_page' %}">О нас</a><a href="{% url 'science_page' %}">Наука</a><a href="/contacts/">Контакты</a><a class="account-link" href="/profile/" aria-label="Личный кабинет"><img src="{% static 'images/figma/cd523.png' %}" alt=""></a></nav>
+</div></header>
+<main id="content">{% block content %}{% endblock %}</main>
+<footer class="footer"><div class="footer-inner"><a class="footer-title" href="/">Историко-культурная<br>экспертиза ЧелГУ</a><div class="footer-links"><a class="footer-application" href="/applications/create/"><img src="{% static 'images/figma/ee54c.png' %}" alt=""><span>Подать заявку</span></a><a href="/contacts/">Контакты</a><a class="footer-vk" href="https://vk.ru/archchelgu" target="_blank" rel="noopener noreferrer" aria-label="Мы во ВКонтакте"><img src="{% static 'images/vk.png' %}" alt="ВКонтакте"></a></div></div></footer>
+{% block page_scripts %}{% endblock %}
+</body></html>

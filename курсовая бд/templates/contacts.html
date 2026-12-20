@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="contacts-page">
+
+    <div class="contacts-left">
+
+        <h1>
+            Контакты
+        </h1>
+
+        <p class="contacts-description">
+            Центр историко-культурной экспертизы
+            Челябинского государственного университета
+        </p>
+
+        <div class="contact-card">
+
+            <div class="contact-item">
+
+                <div class="contact-icon">
+                    <img src="{% static 'images/figma/3565b.png' %}" alt="">
+                </div>
+
+                <div>
+                    <h3>Адрес</h3>
+
+                    <p>
+                        {{ contact.address|default:'Адрес уточняется'|linebreaksbr }}
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="contact-item">
+
+                <div class="contact-icon">
+                    <img src="{% static 'images/figma/382a7.png' %}" alt="">
+                </div>
+
+                <div>
+                    <h3>Телефон</h3>
+
+                    <p>
+                        {{ contact.phone|default:'Телефон уточняется' }}
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="contact-item">
+
+                <div class="contact-icon">
+                    <img src="{% static 'images/figma/5ef9a.png' %}" alt="">
+                </div>
+
+                <div>
+                    <h3>Email</h3>
+
+                    <p>
+                        {{ contact.email|default:'Почта уточняется' }}
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="contact-item">
+
+                <div class="contact-icon">
+                    <img src="{% static 'images/figma/68a88.png' %}" alt="">
+                </div>
+
+                <div>
+                    <h3>Часы работы</h3>
+
+                    <p>
+                        {{ contact.working_hours|default:'График уточняется' }}
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="contacts-right">
+
+        <div id="contacts-map"></div>
+
+    </div>
+
+</section>
+
+<script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
+
+<script>
+
+ymaps.ready(init);
+
+function init(){
+
+    const map = new ymaps.Map("contacts-map", {
+
+        center: [55.1603, 61.4000],
+        zoom: 16
+
+    });
+
+    const placemark = new ymaps.Placemark(
+
+        [55.1603, 61.4000],
+
+        {
+
+            balloonContent: `
+
+                <div>
+
+                    <h3>
+                        ЧелГУ
+                    </h3>
+
+                    <p>
+                        Центр историко-культурной экспертизы
+                    </p>
+
+                </div>
+
+            `
+
+        }
+
+    );
+
+    map.geoObjects.add(placemark);
+
+}
+
+</script>
+
+{% endblock %}

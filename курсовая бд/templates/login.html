@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <h1>Вход</h1>
+
+        <form id="loginForm">
+
+            <label for="phone">Телефон</label><input type="tel" id="phone" placeholder="8 (951) 000-00-00" autocomplete="tel" required>
+
+            <label for="password">Пароль</label><input type="password" id="password" autocomplete="current-password" required>
+
+            <button type="submit">
+                Войти
+            </button>
+
+        <p id="authMessage" class="form-message" role="status" aria-live="polite"></p></form><p><a href="/register/">Зарегистрироваться</a></p>
+
+    </div>
+
+</div>
+
+<script src="{% static 'js/auth.js' %}?v=1" defer></script>
+
+{% endblock %}

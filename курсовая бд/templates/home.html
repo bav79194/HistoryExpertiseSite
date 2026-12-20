@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body_class %}home-page{% endblock %}
+{% block content %}
+<section class="hero">
+<img class="hero-photo" src="{% if home.hero_image %}{{ home.hero_image.url }}{% else %}{% static 'images/figma/6cb8f.png' %}{% endif %}" alt="Археологические раскопки">
+<div class="cloud cloud-top"></div><div class="cloud cloud-bottom"></div>
+<div class="hero-inner"><h1>{{ home.title|default:'Историко-культурная экспертиза ЧелГУ' }}</h1>{% if home.subtitle %}<p class="hero-subtitle">{{ home.subtitle }}</p>{% endif %}<a class="university-logo-link" href="https://www.csu.ru/" target="_blank" rel="noopener noreferrer" aria-label="Сайт Челябинского государственного университета"><img class="university-logo" src="{% static 'images/figma/95170.png' %}" alt="Челябинский государственный университет"></a></div>
+</section>
+<div class="home-content">
+<section class="about-section" id="about"><div class="about-text">
+<h2>{{ home.info_title|default:'Чем мы занимаемся' }}</h2>
+<p>{{ home.info_text|default:'Учебно-научный центр проводит археологические исследования и историко-культурную экспертизу.'|truncatewords:32|linebreaksbr }}</p>
+<a class="header-btn action-green" href="/applications/create/">Подать заявку</a></div>
+<div class="about-aside"><a class="map-shortcut" href="/applications/create/"><img src="{% static 'images/figma/ee54c.png' %}" alt="">Карта</a><a class="header-btn action-green" href="/applications/create/">Выбрать область<br>проведения работ</a><div class="about-art"><img class="about-arrow" src="{% static 'images/figma/eff22.png' %}" alt=""><img class="hands-photo" src="{% if home.info_image %}{{ home.info_image.url }}{% else %}{% static 'images/figma/b1704.png' %}{% endif %}" alt="Археологическая находка в руках исследователя"></div></div></section>
+<section class="works" id="science"><h2>Наши работы</h2>
+{% if projects %}<div class="work-carousel" data-work-carousel aria-roledescription="карусель" aria-label="Наши работы">
+<div class="work-carousel-track">
+{% for project in projects %}<figure class="work-slide{% if forloop.first %} is-active{% endif %}"{% if not forloop.first %} hidden{% endif %} aria-roledescription="слайд" aria-label="{{ forloop.counter }} из {{ projects|length }}">
+{% if project.photo %}<img src="{{ project.photo.url }}" alt="{{ project.title }}">{% endif %}<figcaption><h3>{{ project.title }}</h3></figcaption></figure>{% endfor %}
+</div><button class="carousel-arrow carousel-prev" type="button" aria-label="Предыдущая работа"><span aria-hidden="true">‹</span></button><button class="carousel-arrow carousel-next" type="button" aria-label="Следующая работа"><span aria-hidden="true">›</span></button><p class="carousel-status" aria-live="polite"></p>
+</div>{% else %}<p class="empty-state">Информация о наших работах скоро появится.</p>{% endif %}</section>
+<p class="section-link"><a class="header-btn" href="/science/">Все научные работы и экспонаты</a></p>
+<section class="experts"><h2>Наша команда</h2><div class="cards">
+{% for expert in experts %}<article class="card">{% if expert.photo %}<img src="{{ expert.photo.url }}" alt="{{ expert.full_name }}">{% endif %}<h3>{{ expert.full_name }}</h3></article>
+{% empty %}<p class="empty-state">Информация о команде скоро появится.</p>{% endfor %}
+</div></section></div>
+{% endblock %}
+{% block page_scripts %}<script src="{% static 'js/home-carousel.js' %}?v=1" defer></script>{% endblock %}

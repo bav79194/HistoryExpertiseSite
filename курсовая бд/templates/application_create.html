@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Расчёт стоимости и подача заявки{% endblock %}
+{% block content %}
+<section class="application-page">
+<div class="application-left">
+<h1>Расчёт стоимости и заявка</h1>
+<p>Выберите участок и параметры работ. Рассчитать стоимость можно без регистрации.</p>
+<form id="applicationForm">
+<label for="area">Зона проведения работ</label>
+<div id="workAreaMap" class="work-area-map" aria-label="Карта зон проведения работ"></div>
+<div class="map-controls"><button type="button" id="placeMarkerButton" class="action-green">Поставить метку</button></div>
+<p id="selectedArea" class="selected-area" role="status">Нажмите «Поставить метку», затем кликните по карте.</p>
+<input type="hidden" id="location_lat" name="location_lat"><input type="hidden" id="location_lng" name="location_lng">
+<select id="area" name="area" disabled><option value="">Зона на карте не из справочника</option></select>
+<div class="form-columns">
+<div class="form-field"><label for="work_type">Вид работ</label><select id="work_type" name="work_type" required disabled><option value="">Загрузка…</option></select></div>
+<div class="form-field"><label for="area_type">Тип участка</label><select id="area_type" name="area_type" required disabled><option value="">Загрузка…</option></select></div>
+<div class="form-field"><label for="area_size">Площадь участка</label><input type="number" id="area_size" name="area_size" min="0.01" max="9999999999.99" step="0.01" placeholder="Введите площадь" required></div>
+<div class="form-field"><label for="size_unit">Единица измерения</label><select id="size_unit" name="size_unit"><option value="m2">м²</option><option value="ha">гектары</option></select></div>
+</div>
+<div class="form-actions"><button type="button" id="calculateButton" disabled>Рассчитать стоимость</button></div>
+<div class="price-box"><h2>Предварительная стоимость</h2><output id="priceResult" aria-live="polite">Укажите параметры для расчёта</output><p>{{ pricing.explanation|default:'Предварительный расчёт. Окончательная стоимость уточняется после рассмотрения заявки.' }}</p></div>
+<p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+<div class="form-actions"><button type="submit" id="submitApplication" class="action-green" disabled>Отправить заявку</button></div>
+<p id="authHint" class="form-hint" hidden>Для подачи заявки нужно <a href="/login/?next=/applications/create/">войти</a> или <a href="/register/?next=/applications/create/">зарегистрироваться</a>. Параметры расчёта сохранятся.</p>
+</form>
+<div id="applicationSuccess" class="success-panel" role="status" hidden><h2>Заявка принята</h2><p id="successDetails"></p><a class="header-btn" href="/profile/">Мои заявки</a><button type="button" id="newApplication">Новая заявка</button></div>
+</div></section>
+<script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU" defer></script>
+<script src="{% static 'js/application.js' %}?v=6" defer></script>
+{% endblock %}

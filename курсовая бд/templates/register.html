@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <h1>Регистрация</h1>
+
+        <form id="registerForm">
+
+            <label for="last_name">Фамилия *</label><input type="text" id="last_name" required autocomplete="family-name">
+
+            <label for="first_name">Имя *</label><input type="text" id="first_name" required autocomplete="given-name">
+
+            <label for="phone">Телефон *</label><input type="tel" id="phone" required autocomplete="tel">
+
+            <label for="password">Пароль *</label><input type="password" id="password" required autocomplete="new-password">
+
+            <label for="password_confirm">Повторите пароль *</label><input type="password" id="password_confirm" autocomplete="new-password" required><p>* — обязательно к заполнению</p><button type="submit">
+                Зарегистрироваться
+            </button>
+
+        <p id="authMessage" class="form-message" role="status" aria-live="polite"></p></form>
+
+        <p>
+
+            Уже есть аккаунт?
+
+            <a href="/login/">
+                Войти
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+<script src="{% static 'js/auth.js' %}?v=1" defer></script>
+
+{% endblock %}

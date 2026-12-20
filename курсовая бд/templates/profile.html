@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Мои заявки{% endblock %}
+{% block content %}
+<section class="profile-page">
+<div class="profile-top"><h1>Личный кабинет</h1><div class="profile-buttons"><a class="header-btn action-green" href="/applications/create/">Новая заявка</a><button type="button" id="logoutButton">Выйти</button></div></div>
+<h2>Мои заявки</h2><p id="profileMessage" role="status">Загрузка заявок…</p><div id="applications"></div>
+</section>
+<script src="{% static 'js/profile.js' %}?v=1" defer></script>
+{% endblock %}

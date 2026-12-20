@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}О нас — Историко-культурная экспертиза ЧелГУ{% endblock %}
+{% block body_class %}inner-page{% endblock %}
+{% block content %}
+<section class="inner-hero"><h1>{{ home.info_title|default:'О нас' }}</h1><p>Учебно-научный центр изучения проблем природы и человека Челябинского государственного университета</p></section>
+<div class="inner-content">
+  <section class="long-copy"><h2>Чем мы занимаемся</h2><div class="rich-text">{{ home.info_text|default:'Учебно-научный центр изучения проблем природы и человека Челябинского государственного университета более 15 лет выполняет хоздоговорные работы по проведению археологических исследований на участках, подлежащих хозяйственному освоению.'|linebreaksbr }}</div>{% if home.info_image %}<img class="content-image" src="{{ home.info_image.url }}" alt="О работе центра">{% endif %}</section>
+  <section class="team-full"><h2>Наша команда</h2><div class="cards">{% for expert in experts %}<article class="card">{% if expert.photo %}<img src="{{ expert.photo.url }}" alt="{{ expert.full_name }}">{% endif %}<h3>{{ expert.full_name }}</h3><p>{{ expert.position }}</p>{% if expert.education %}<p>{{ expert.education }}</p>{% endif %}{% if expert.bio %}<p class="expert-bio">{{ expert.bio|linebreaksbr }}</p>{% endif %}</article>{% empty %}<p class="empty-state">Информация о команде скоро появится.</p>{% endfor %}</div></section>
+</div>
+{% endblock %}
